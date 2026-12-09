@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>جامعة المعقل</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:30px 20px;text-align:center;
+ background:linear-gradient(140deg,#202b40,#101522);
+ border-bottom:1px solid #b99a45;
+}
+.logo{font-size:35px;color:#d6b45b}
+h1{font-size:24px;color:#e4c36d}
+header p{color:#b9bdc7}
+main{padding:22px;max-width:500px;margin:auto}
+h2{color:#e4c36d}
+input,select{
+ width:100%;padding:15px;margin:9px 0;
+ border:1px solid #555e6d;border-radius:9px;
+ background:#202b40;color:white;font-size:16px;
+}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ background:#d2ae55;color:#101522;
+ border:0;border-radius:9px;font-weight:bold;
+ font-size:16px;
+}
+.card{
+ background:#1c2638;padding:18px;
+ border:1px solid #394356;border-radius:12px;
+ margin:12px 0;
+}
+.small{color:#b9bdc7;font-size:13px}
+#dashboard{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦</div>
+ <h1>جامعة المعقل</h1>
+ <p>AL-MAAQAL UNIVERSITY</p>
+ <p class="small">بوابتك الجامعية الإلكترونية</p>
+</header>
+<main>
+<section id="login">
+ <h2>تسجيل الدخول</h2>
+ <div class="card">
+  <p>مرحباً بك في بوابة جامعة المعقل</p>
+  <select id="type">
+   <option>طالب</option>
+   <option>موظف</option>
+   <option>تدريسي</option>
+  </select>
+  <input id="username" placeholder="اسم المستخدم">
+  <input id="password" type="password" placeholder="كلمة المرور">
+  <button onclick="login()">دخول</button>
+  <p class="small">نسخة تجريبية - لا تستخدم بيانات حقيقية</p>
+ </div>
+</section>
+<section id="dashboard">
+ <h2>أهلاً بك في الجامعة 👋</h2>
+ <div class="card">🎓 الملف الشخصي</div>
+ <div class="card">📅 الجدول الدراسي</div>
+ <div class="card">📊 الدرجات والنتائج</div>
+ <div class="card">📢 الإعلانات الجامعية</div>
+ <div class="card">📚 المواد الدراسية</div>
+ <button onclick="logout()">تسجيل الخروج</button>
+</section>
+</main>
+<script>
+function login(){
+ if(!username.value.trim()||!password.value.trim()){
+  alert("يرجى إدخال اسم المستخدم وكلمة المرور");
+  return;
+ }
+ document.getElementById("login").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+}
+function logout(){
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+}
+</script>
+</body>
+</html>
