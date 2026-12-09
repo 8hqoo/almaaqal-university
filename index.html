@@ -4,89 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101522">
-<title>جامعة المعقل</title>
+<meta name="theme-color" content="#080d1c">
+<title>AL-MAAQAL UNIVERSITY</title>
+<link rel="icon" type="image/jpeg" href="IMG_2291.jpeg">
+<link rel="apple-touch-icon" href="IMG_2291.jpeg">
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101522;color:white;
- font-family:Arial,sans-serif;
+margin:0;
+min-height:100vh;
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at top,#182541,#080d1c 65%);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px 15px;
 }
-header{
- padding:30px 20px;text-align:center;
- background:linear-gradient(140deg,#202b40,#101522);
- border-bottom:1px solid #b99a45;
+.container{
+width:100%;
+max-width:440px;
+text-align:center;
 }
-.logo{font-size:35px;color:#d6b45b}
-h1{font-size:24px;color:#e4c36d}
-header p{color:#b9bdc7}
-main{padding:22px;max-width:500px;margin:auto}
-h2{color:#e4c36d}
-input,select{
- width:100%;padding:15px;margin:9px 0;
- border:1px solid #555e6d;border-radius:9px;
- background:#202b40;color:white;font-size:16px;
+.logo{
+width:125px;
+height:125px;
+object-fit:contain;
+border-radius:50%;
+background:white;
+padding:7px;
+border:2px solid #d5ad55;
+box-shadow:0 0 35px #c49b4438;
 }
-button{
- width:100%;padding:15px;margin-top:12px;
- background:#d2ae55;color:#101522;
- border:0;border-radius:9px;font-weight:bold;
- font-size:16px;
+h1{
+font-size:25px;
+color:#e4bd69;
+letter-spacing:1px;
+margin:20px 0 8px;
+}
+.subtitle{
+color:#c4c8d1;
+font-size:14px;
+margin-bottom:28px;
 }
 .card{
- background:#1c2638;padding:18px;
- border:1px solid #394356;border-radius:12px;
- margin:12px 0;
+background:#111a2d;
+border:1px solid #b28b46;
+border-radius:18px;
+padding:25px 20px;
+box-shadow:0 15px 45px #0006;
 }
-.small{color:#b9bdc7;font-size:13px}
-#dashboard{display:none}
+h2{
+color:#e4bd69;
+font-size:20px;
+margin:0 0 22px;
+}
+.roles{
+display:flex;
+gap:8px;
+margin-bottom:22px;
+}
+.roles button{
+flex:1;
+padding:12px 5px;
+background:#202c43;
+border:1px solid #536079;
+color:white;
+border-radius:9px;
+font-size:13px;
+cursor:pointer;
+}
+.roles button.active{
+background:#c39a4c;
+color:#101626;
+border-color:#e6c578;
+font-weight:bold;
+}
+input{
+width:100%;
+padding:15px;
+margin:8px 0;
+background:#080f1e;
+border:1px solid #39465e;
+border-radius:9px;
+color:white;
+font-size:15px;
+outline:none;
+}
+input:focus{border-color:#d7b15e}
+.login{
+width:100%;
+padding:15px;
+margin-top:15px;
+background:linear-gradient(135deg,#e5c477,#a77a32);
+border:0;
+border-radius:9px;
+color:#101626;
+font-weight:bold;
+font-size:17px;
+cursor:pointer;
+}
+.note{
+color:#8995aa;
+font-size:12px;
+margin-top:20px;
+}
+.footer{
+color:#a5adbd;
+font-size:11px;
+margin-top:25px;
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">✦</div>
- <h1>جامعة المعقل</h1>
- <p>AL-MAAQAL UNIVERSITY</p>
- <p class="small">بوابتك الجامعية الإلكترونية</p>
-</header>
-<main>
-<section id="login">
- <h2>تسجيل الدخول</h2>
- <div class="card">
-  <p>مرحباً بك في بوابة جامعة المعقل</p>
-  <select id="type">
-   <option>طالب</option>
-   <option>موظف</option>
-   <option>تدريسي</option>
-  </select>
-  <input id="username" placeholder="اسم المستخدم">
-  <input id="password" type="password" placeholder="كلمة المرور">
-  <button onclick="login()">دخول</button>
-  <p class="small">نسخة تجريبية - لا تستخدم بيانات حقيقية</p>
- </div>
+<main class="container">
+<img src="IMG_2291.jpeg" class="logo" alt="شعار جامعة المعقل">
+<h1>AL-MAAQAL UNIVERSITY</h1>
+<p class="subtitle">جامعة المعقل الأهلية – البصرة</p>
+<section class="card">
+<h2>بوابة الدخول الإلكترونية</h2>
+<div class="roles">
+<button class="active" onclick="chooseRole(this,'الطالب')">طالب</button>
+<button onclick="chooseRole(this,'الموظف')">موظف</button>
+<button onclick="chooseRole(this,'التدريسي')">تدريسي</button>
+</div>
+<form onsubmit="demoLogin(event)">
+<input id="username" type="text" placeholder="اسم المستخدم" required>
+<input id="password" type="password" placeholder="كلمة المرور" required>
+<button class="login" type="submit">تسجيل الدخول</button>
+</form>
+<p class="note">يرجى إدخال معلومات الدخول الخاصة بك</p>
 </section>
-<section id="dashboard">
- <h2>أهلاً بك في الجامعة 👋</h2>
- <div class="card">🎓 الملف الشخصي</div>
- <div class="card">📅 الجدول الدراسي</div>
- <div class="card">📊 الدرجات والنتائج</div>
- <div class="card">📢 الإعلانات الجامعية</div>
- <div class="card">📚 المواد الدراسية</div>
- <button onclick="logout()">تسجيل الخروج</button>
-</section>
+<p class="footer">© AL-MAAQAL UNIVERSITY – BASRA</p>
 </main>
 <script>
-function login(){
- if(!username.value.trim()||!password.value.trim()){
-  alert("يرجى إدخال اسم المستخدم وكلمة المرور");
-  return;
- }
- document.getElementById("login").style.display="none";
- document.getElementById("dashboard").style.display="block";
+let selectedRole='الطالب';
+function chooseRole(button,role){
+selectedRole=role;
+document.querySelectorAll('.roles button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
 }
-function logout(){
- document.getElementById("dashboard").style.display="none";
- document.getElementById("login").style.display="block";
+function demoLogin(event){
+event.preventDefault();
+alert('هذه واجهة تجريبية للعرض الجامعي فقط. نوع الحساب: '+selectedRole);
 }
 </script>
 </body>
